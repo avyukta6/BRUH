@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="""en
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Erewhon — Baddie Blogger at 70</title>
+    <meta name="description" content="Erewhon — a cool baddie in her seventies blogging about recent finds, tips and tiny rebellions." />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg-1: #0f0f12;
+            --bg-2: #141214;
+            --accent: #ff6b6b;
+            --muted: #bdbdbd;
+            --glass: rgba(255,255,255,0.04);
+            --card: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+            --radius: 14px;
+            color-scheme: dark;
+        }
+        /* Reset & base */
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: radial-gradient(1200px 700px at 10% 10%, rgba(255,107,107,0.06), transparent),
+                                    radial-gradient(1000px 600px at 90% 90%, rgba(99,102,241,0.04), transparent),
+                                    linear-gradient(180deg,var(--bg-1),var(--bg-2));
+            color:#fff;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            padding:28px;
+            line-height:1.45;
+        }
+
+        .container{max-width:1100px;margin:0 auto}
+
+        header.site {
+            display:flex;
+            gap:18px;
+            align-items:center;
+            margin-bottom:26px;
+        }
+        .brand {
+            display:flex;
+            gap:14px;
+            align-items:center;
+            text-decoration:none;
+            color:inherit;
+        }
+        .avatar {
+            width:84px;height:84px;border-radius:18px;
+            background:linear-gradient(135deg,#2b2b33 0%, #17171a 100%);
+            display:grid;place-items:center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.6), inset 0 -6px 18px rgba(255,255,255,0.02);
+            font-family:"Playfair Display";
+            font-size:34px;
+            letter-spacing:0.02em;
+            color:var(--accent);
+            border:1px solid rgba(255,255,255,0.04);
+            flex-shrink:0;
+        }
+        .title {
+            display:flex;flex-direction:column;
+        }
+        .title .site-name{
+            font-family:"Playfair Display";
+            font-size:20px;
+            letter-spacing:0.02em;
+            margin:0;
+        }
+        .title .tagline{
+            margin-top:4px;
+            color:var(--muted);
+            font-size:13px;
+        }
+
+        nav.topnav{
+            margin-left:auto;
+            display:flex;
+            gap:12px;
+            align-items:center;
+        }
+        nav a{
+            color:var(--muted);
+            text-decoration:none;
+            font-size:14px;
+            padding:8px 12px;
+            border-radius:10px;
+        }
+        nav a:hover{background:rgba(255,255,255,0.02); color:#fff}
+
+        .hero {
+            margin-top:10px;
+            display:grid;
+            grid-template-columns: 1fr 360px;
+            gap:24px;
+            align-items:start;
+        }
+
+        .card {
+            background:var(--card);
+            border-radius:var(--radius);
+            padding:20px;
+            box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+            border:1px solid rgba(255,255,255,0.03);
+            backdrop-filter: blur(6px) saturate(120%);
+        }
+
+        .profile {
+            display:flex;
+            gap:16px;
+            align-items:flex-start;
+        }
+        .profile .bio{
+            flex:1;
+        }
+        .profile .bio h2{
+            margin:0;
+            font-family:"Playfair Display";
+            font-size:22px;
+        }
+        .profile .bio p{margin:10px 0 0;color:var(--muted);font-size:15px;}
+        .profile .meta{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+        .pill{
+            background:rgba(255,255,255,0.02);
+            color:var(--muted);
+            padding:8px 10px;
+            border-radius:999px;
+            font-size:13px;
+            border:1px solid rgba(255,255,255,0.02);
+        }
+        .subscribe {
+            display:flex;
+            gap:8px;
+            margin-top:14px;
+            align-items:center;
+        }
+        .subscribe input{
+            background:transparent;border:1px solid rgba(255,255,255,0.06);
+            padding:8px 10px;border-radius:10px;color:#fff;outline:none;
+            width:160px;
+        }
+        .btn {
+            background:linear-gradient(90deg,var(--accent),#ff9f9f);
+            color:#111;border:0;padding:9px 12px;border-radius:10px;font-weight:600;cursor:pointer;
+            box-shadow: 0 6px 18px rgba(255,107,107,0.12);
+        }
+
+        .sidebar .widget + .widget{margin-top:16px}
+        .finds {
+            display:grid;
+            gap:14px;
+            margin-top:18px;
+            grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+        }
+        .find-card{
+            display:flex;flex-direction:column;gap:10px;
+        }
+        .find-card .thumb{
+            height:140px;border-radius:12px;background:linear-gradient(135deg,#1f1f24,#0e0e10);
+            display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:600;
+            border:1px solid rgba(255,255,255,0.02);
+        }
+        .find-card p{margin:0;color:var(--muted);font-size:13px}
+
+        main.posts{
+            margin-top:24px;
+        }
+        .post{
+            display:flex;gap:16px;padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);
+            background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+            align-items:flex-start;margin-bottom:12px;
+        }
+        .post .meta{
+            min-width:120px;color:var(--muted);font-size:13px;
+        }
+        .post .body h3{margin:0 0 6px;font-family:"Playfair Display";font-size:18px}
+        .post .body p{margin:0;color:var(--muted)}
+        .actions{margin-top:10px;display:flex;gap:8px}
+
+        footer{
+            margin-top:40px;color:var(--muted);font-size:13px;text-align:center;
+        }
+
+        /* small screens */
+        @media (max-width:880px){
+            .hero{grid-template-columns:1fr; }
+            nav.topnav{display:none}
+            .avatar{width:70px;height:70px;font-size:28px}
+        }
+
+        /* subtle micro animation */
+        .btn:active{transform:translateY(1px)}
+        .like{cursor:pointer;color:var(--muted)}
+        .like.liked{color:var(--accent);font-weight:700}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="site">
+            <a class="brand" href="#" aria-label="Erewhon home">
+                <div class="avatar" aria-hidden="true">E</div>
+                <div class="title">
+                    <div class="site-name">Erewhon</div>
+                    <div class="tagline">baddie at 70 — tiny rebellions & brilliant finds</div>
+                </div>
+            </a>
+
+            <nav class="topnav" aria-label="Main">
+                <a href="#finds">Finds</a>
+                <a href="#posts">Posts</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="card profile" aria-labelledby="profile-heading">
+                <div class="avatar" style="width:96px;height:96px;border-radius:18px;font-size:40px">E</div>
+                <div class="bio">
+                    <h2 id="profile-heading">Hello — I'm Eleanor</h2>
+                    <p>70-ish, still collecting beautiful things, sharp about life, cheeky about trends. This is where I share the recent little things that made me smile, gasp, or roll my eyes.</p>
+
+                    <div class="meta" aria-hidden="false">
+                        <span class="pill">Vintage hunter</span>
+                        <span class="pill">Tea & embroidery</span>
+                        <span class="pill">City wanderer</span>
+                    </div>
+
+                    <div class="subscribe" role="form" aria-label="Subscribe to updates">
+                        <input id="email" type="email" placeholder="you@example.com" aria-label="Email address to subscribe">
+                        <button id="subscribeBtn" class="btn">Subscribe</button>
+                    </div>
+
+                    <div style="margin-top:12px;color:var(--muted);font-size:13px">
+                        Tip: Click the little heart on posts you like — I keep a list of favorites.
+                    </div>
+                </div>
+            </div>
+
+            <aside class="card sidebar" aria-label="Sidebar">
+                <div class="widget">
+                    <h3 style="margin:0 0 8px;font-family:'Playfair Display'">Latest Finds</h3>
+                    <div class="finds" id="finds">
+                        <div class="find-card card">
+                            <div class="thumb">A sun-steeped teacup</div>
+                            <p>Porcelain with a tiny hairline crack that makes it perfect.</p>
+                        </div>
+                        <div class="find-card card">
+                            <div class="thumb">Velvet scarf</div>
+                            <p>Colour: bravely magenta. Wore it to the market and felt 20.</p>
+                        </div>
+                        <div class="find-card card">
+                            <div class="thumb">Old recipe book</div>
+                            <p>Stains & notes in the margins — the best kind of history.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget" style="margin-top:14px">
+                    <h4 style="margin:0 0 8px">Quick Links</h4>
+                    <div style="display:flex;flex-direction:column;gap:8px">
+                        <a href="#posts" style="color:var(--muted);text-decoration:none">All Posts</a>
+                        <a href="#gallery" style="color:var(--muted);text-decoration:none">Photo Gallery</a>
+                        <a href="#contact" style="color:var(--muted);text-decoration:none">Say Hello</a>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <main class="posts" id="posts">
+            <div class="post card" data-id="p1">
+                <div class="meta">
+                    <div>Oct 10, 2025</div>
+                    <div style="margin-top:8px">Home Finds</div>
+                </div>
+                <div class="body">
+                    <h3>That porcelain teacup that winked at me</h3>
+                    <p>I found an imperfect teacup that had been kissed by a sunbeam and a long-ago hand. It cost less than a bus ticket and gave me two quiet mornings. Why I kept it.</p>
+                    <div class="actions">
+                        <span class="like" role="button" aria-pressed="false" title="Like">♡ <small style="margin-left:6px" class="like-count">12</small></span>
+                        <button class="btn" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)">Read</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="post card" data-id="p2">
+                <div class="meta">
+                    <div>Sep 22, 2025</div>
+                    <div style="margin-top:8px">Style</div>
+                </div>
+                <div class="body">
+                    <h3>Magenta scarf & the market that loved it</h3>
+                    <p>How a bold color reminded me I can still surprise strangers — and myself.</p>
+                    <div class="actions">
+                        <span class="like" role="button" aria-pressed="false" title="Like">♡ <small style="margin-left:6px" class="like-count">21</small></span>
+                        <button class="btn" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)">Read</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="post card" data-id="p3">
+                <div class="meta">
+                    <div>Aug 5, 2025</div>
+                    <div style="margin-top:8px">Kitchen</div>
+                </div>
+                <div class="body">
+                    <h3>The recipe book with gossip in the margins</h3>
+                    <p>Notes, substitutions, and a hand-drawn pie — I cooked, I remembered, I cried a little.</p>
+                    <div class="actions">
+                        <span class="like" role="button" aria-pressed="false" title="Like">♡ <small style="margin-left:6px" class="like-count">34</small></span>
+                        <button class="btn" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)">Read</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <section id="gallery" style="margin-top:22px" aria-label="Gallery">
+            <h3 style="font-family:'Playfair Display'">Snapshots</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px">
+                <div class="card" style="height:120px;display:flex;align-items:end;padding:12px;background:linear-gradient(120deg,#2b2b31,#151516)">Market & trinkets</div>
+                <div class="card" style="height:120px;display:flex;align-items:end;padding:12px;background:linear-gradient(120deg,#343a3f,#111)">Teacups & saucers</div>
+                <div class="card" style="height:120px;display:flex;align-items:end;padding:12px;background:linear-gradient(120deg,#4b3337,#1a1011)">Threads & stitches</div>
+                <div class="card" style="height:120px;display:flex;align-items:end;padding:12px;background:linear-gradient(120deg,#3b2b5b,#0e0b12)">City corners</div>
+            </div>
+        </section>
+
+        <section id="contact" style="margin-top:22px">
+            <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+                <div>
+                    <h3 style="margin:0 0 4px">Say hello</h3>
+                    <p style="margin:0;color:var(--muted)">If you found something lovely or have a story to share, send a line. I read everything (slowly but with interest).</p>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center">
+                    <a href="mailto:eleanor@erewhon.example" class="btn" style="text-decoration:none">Email me</a>
+                    <a href="#" class="btn" style="text-decoration:none;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)">Follow</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            © <span id="year"></span> Erewhon — All tiny rebellions preserved. Built with care.
+        </footer>
+    </div>
+
+    <script>
+        // small interactions: subscribe mock, like buttons persisted in localStorage, year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        document.getElementById('subscribeBtn').addEventListener('click', function(){
+            const email = document.getElementById('email').value.trim();
+            if (!email || !email.includes('@')) {
+                alert('Please enter a valid email — or just come back and read the posts!');
+                return;
+            }
+            // mock subscribe
+            localStorage.setItem('erewhon_subscriber', email);
+            this.textContent = 'Subscribed';
+            this.disabled = true;
+            this.style.opacity = 0.9;
+            alert('Thank you — subscription saved locally for this demo.');
+        });
+
+        // like buttons — store counts + liked state
+        function initLikes(){
+            const posts = document.querySelectorAll('.post');
+            posts.forEach(post => {
+                const id = post.getAttribute('data-id');
+                const likeEl = post.querySelector('.like');
+                const countEl = post.querySelector('.like-count');
+                // load stored
+                const storedCount = Number(localStorage.getItem(id + '_count')) || Number(countEl.textContent) || 0;
+                const liked = localStorage.getItem(id + '_liked') === '1';
+                countEl.textContent = storedCount;
+                if (liked) {
+                    likeEl.classList.add('liked');
+                    likeEl.setAttribute('aria-pressed','true');
+                    likeEl.textContent = '♥ ';
+                    likeEl.appendChild(countEl);
+                }
+                likeEl.addEventListener('click', () => {
+                    const currentlyLiked = localStorage.getItem(id + '_liked') === '1';
+                    let newCount = Number(localStorage.getItem(id + '_count')) || Number(countEl.textContent) || 0;
+                    if (currentlyLiked) {
+                        newCount = Math.max(0, newCount - 1);
+                        localStorage.setItem(id + '_liked','0');
+                        likeEl.classList.remove('liked');
+                        likeEl.setAttribute('aria-pressed','false');
+                        likeEl.textContent = '♡ ';
+                    } else {
+                        newCount = newCount + 1;
+                        localStorage.setItem(id + '_liked','1');
+                        likeEl.classList.add('liked');
+                        likeEl.setAttribute('aria-pressed','true');
+                        likeEl.textContent = '♥ ';
+                    }
+                    localStorage.setItem(id + '_count', newCount);
+                    // append count node again (recreate)
+                    const newCountNode = document.createElement('small');
+                    newCountNode.className = 'like-count';
+                    newCountNode.style.marginLeft = '6px';
+                    newCountNode.textContent = newCount;
+                    likeEl.appendChild(newCountNode);
+                });
+            });
+        }
+        initLikes();
+
+        // keyboard accessibility: focus first link on "g"
+        window.addEventListener('keydown', (e) => {
+            if (e.key.toLowerCase() === 'g') {
+                const first = document.querySelector('.post .btn');
+                first && first.focus();
+            }
+        });
+
+        // small progressive enhancement: open mailto when clicking Email
+        // (no external libs)
+    </script>
+</body>
+</html>"></html>
