@@ -1,0 +1,188 @@
+
+:root{
+    --bg-1: #0f0f12;
+    --bg-2: #141214;
+    --accent: #ff6b6b;
+    --muted: #bdbdbd;
+    --glass: rgba(255,255,255,0.04);
+    --card: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    --radius: 14px;
+    color-scheme: dark;
+}
+/* Reset & base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 700px at 10% 10%, rgba(255,107,107,0.06), transparent),
+                                radial-gradient(1000px 600px at 90% 90%, rgba(99,102,241,0.04), transparent),
+                                linear-gradient(180deg,var(--bg-1),var(--bg-2));
+    color:#fff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:28px;
+    line-height:1.45;
+}
+
+.container{max-width:1100px;margin:0 auto}
+
+header.site {
+    display:flex;
+    gap:18px;
+    align-items:center;
+    margin-bottom:26px;
+}
+.brand {
+    display:flex;
+    gap:14px;
+    align-items:center;
+    text-decoration:none;
+    color:inherit;
+}
+.avatar {
+    width:84px;height:84px;border-radius:18px;
+    background:linear-gradient(135deg,#2b2b33 0%, #17171a 100%);
+    display:grid;place-items:center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6), inset 0 -6px 18px rgba(255,255,255,0.02);
+    font-family:"Playfair Display";
+    font-size:34px;
+    letter-spacing:0.02em;
+    color:var(--accent);
+    border:1px solid rgba(255,255,255,0.04);
+    flex-shrink:0;
+}
+.title {
+    display:flex;flex-direction:column;
+}
+.title .site-name{
+    font-family:"Playfair Display";
+    font-size:20px;
+    letter-spacing:0.02em;
+    margin:0;
+}
+.title .tagline{
+    margin-top:4px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+nav.topnav{
+    margin-left:auto;
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+nav a{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:14px;
+    padding:8px 12px;
+    border-radius:10px;
+}
+nav a:hover{background:rgba(255,255,255,0.02); color:#fff}
+
+.hero {
+    margin-top:10px;
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:24px;
+    align-items:start;
+}
+
+.card {
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:20px;
+    box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+    border:1px solid rgba(255,255,255,0.03);
+    backdrop-filter: blur(6px) saturate(120%);
+}
+
+.profile {
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+}
+.profile .bio{
+    flex:1;
+}
+.profile .bio h2{
+    margin:0;
+    font-family:"Playfair Display";
+    font-size:22px;
+}
+.profile .bio p{margin:10px 0 0;color:var(--muted);font-size:15px;}
+.profile .meta{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{
+    background:rgba(255,255,255,0.02);
+    color:var(--muted);
+    padding:8px 10px;
+    border-radius:999px;
+    font-size:13px;
+    border:1px solid rgba(255,255,255,0.02);
+}
+.subscribe {
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+    align-items:center;
+}
+.subscribe input{
+    background:transparent;border:1px solid rgba(255,255,255,0.06);
+    padding:8px 10px;border-radius:10px;color:#fff;outline:none;
+    width:160px;
+}
+.btn {
+    background:linear-gradient(90deg,var(--accent),#ff9f9f);
+    color:#111;border:0;padding:9px 12px;border-radius:10px;font-weight:600;cursor:pointer;
+    box-shadow: 0 6px 18px rgba(255,107,107,0.12);
+}
+
+.sidebar .widget + .widget{margin-top:16px}
+.finds {
+    display:grid;
+    gap:14px;
+    margin-top:18px;
+    grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+}
+.find-card{
+    display:flex;flex-direction:column;gap:10px;
+}
+.find-card .thumb{
+    height:140px;border-radius:12px;background:linear-gradient(135deg,#1f1f24,#0e0e10);
+    display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:600;
+    border:1px solid rgba(255,255,255,0.02);
+}
+.find-card p{margin:0;color:var(--muted);font-size:13px}
+
+main.posts{
+    margin-top:24px;
+}
+.post{
+    display:flex;gap:16px;padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+    align-items:flex-start;margin-bottom:12px;
+}
+.post .meta{
+    min-width:120px;color:var(--muted);font-size:13px;
+}
+.post .body h3{margin:0 0 6px;font-family:"Playfair Display";font-size:18px}
+.post .body p{margin:0;color:var(--muted)}
+.actions{margin-top:10px;display:flex;gap:8px}
+
+footer{
+    margin-top:40px;color:var(--muted);font-size:13px;text-align:center;
+}
+
+/* small screens */
+@media (max-width:880px){
+    .hero{grid-template-columns:1fr; }
+    nav.topnav{display:none}
+    .avatar{width:70px;height:70px;font-size:28px}
+}
+
+/* subtle micro animation */
+.btn:active{transform:translateY(1px)}
+.like{cursor:pointer;color:var(--muted)}
+.like.liked{color:var(--accent);font-weight:700}
